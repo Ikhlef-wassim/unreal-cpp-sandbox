@@ -1,19 +1,28 @@
 # Unreal C++ Sandbox
 
-A clean Unreal Engine C++ gameplay and systems sandbox configured with Git LFS and Unreal-specific ignore rules.
+Unreal Engine 5 C++ gameplay code. It holds source files that you can drop into a UE5 project, not a full project you open on its own.
 
-## Repository Structure
-- `Source/` — C++ gameplay classes, components, and systems
-- `Config/` — Engine, input, and project configuration files
-- `Content/` — Blueprints, levels (`.umap`), and binary assets (`.uasset`) tracked via Git LFS
+## What's here
 
-## Setup & Usage
-1. Clone the repository with Git LFS enabled:
-   `git lfs install && git clone <repo-url>`
-2. Right-click the `.uproject` file and select **Generate Xcode Project** (macOS) or **Generate Visual Studio project files** (Windows).
-3. Open the `.uproject` in **Unreal Engine 5** to compile the C++ modules and launch the editor.
+### `UHealthComponent`
+A reusable health component you can add to any actor, from C++ or Blueprints.
 
-## Tech Stack
-- **Unreal Engine 5**
-- **C++**
-- **Git & Git LFS**
+- Listens to the owner's `OnTakeAnyDamage`, so the usual `UGameplayStatics::ApplyDamage` works with no extra wiring.
+- Clamps health between 0 and `MaxHealth`, and ignores damage and healing once the actor is dead.
+- `OnHealthChanged` event (Blueprint-assignable) fires with the new health and the change amount, for health bars, hit effects or death logic.
+- Blueprint functions: `Heal`, `GetHealth`, `GetMaxHealth`, `IsDead`.
+- `MaxHealth` is editable per actor in the Details panel.
+- Doesn't tick, so it costs nothing per frame.
+
+Files: [`Source/Sandbox/HealthComponent.h`](Source/Sandbox/HealthComponent.h), [`Source/Sandbox/HealthComponent.cpp`](Source/Sandbox/HealthComponent.cpp)
+
+## Using it in your project
+1. Copy `HealthComponent.h` and `HealthComponent.cpp` into your project's `Source/<YourModule>/` folder.
+2. Change `SANDBOX_API` in the header to your module's API macro (for example `MYGAME_API`).
+3. Regenerate project files and build.
+4. In the editor, select an actor and choose **Add Component → Health**.
+
+## Tech
+- Unreal Engine 5
+- C++
+- Git LFS set up for `.uasset` / `.umap` files
